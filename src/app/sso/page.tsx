@@ -12,7 +12,11 @@ function SsoReceiver() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const code = searchParams.get('code');
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const code = hashParams.get('code') || searchParams.get('code');
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
     if (!code) {
       router.replace('/login');
       return;
